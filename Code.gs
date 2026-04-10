@@ -10,6 +10,8 @@
  *    POST { action: "createOrder", ...payload }
  */
 
+// Optional: isi jika ingin selalu mengarah ke spreadsheet tertentu.
+// Jika kosong, script akan pakai Script Property TOKOKU_SPREADSHEET_ID lalu fallback ke active spreadsheet.
 const SPREADSHEET_ID = "";
 
 const APP = {
@@ -176,8 +178,7 @@ function doGet(e) {
       return jsonOutput_(routeAction_("GET", action, e.parameter || {}));
     }
 
-    ensureDatabaseReady_();
-    return HtmlService.createHtmlOutputFromFile("index").setTitle("Toko Ku");
+    return renderApp_();
   } catch (error) {
     return jsonOutput_(errorPayload_(error));
   }
@@ -194,6 +195,10 @@ function doPost(e) {
   } catch (error) {
     return jsonOutput_(errorPayload_(error));
   }
+}
+
+function renderApp_() {
+  return HtmlService.createHtmlOutputFromFile("index").setTitle("Toko Ku");
 }
 
 function routeAction_(method, action, payload) {
@@ -996,7 +1001,7 @@ function getSpreadsheet_() {
   var active = SpreadsheetApp.getActiveSpreadsheet();
   if (!active) {
     throw new Error(
-      "No active spreadsheet found. Bind script to a spreadsheet or run setSpreadsheetId(spreadsheetId)."
+      "No active spreadsheet found. Isi SPREADSHEET_ID atau run setSpreadsheetId(spreadsheetId)."
     );
   }
   return active;

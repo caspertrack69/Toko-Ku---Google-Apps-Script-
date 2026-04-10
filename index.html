@@ -2,636 +2,1911 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Toko Ku - E-Commerce Professional</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <!-- Google Fonts: Inter (Sans) & Playfair Display (Serif) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tokoku - Mobile E-Commerce</title>
+    <base target="_top">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    colors: {
-                        base: {
-                            black: '#000000',
-                        },
-                        panel: {
-                            dark: '#1A1A1A',
-                            medium: '#262626',
-                        },
-                        divider: '#333333', // Adjusted for dark theme subtleness
-                        text: {
-                            primary: '#FFFFFF',
-                            secondary: '#D1D5DB',
-                            caption: '#A0A0A0'
-                        },
-                        action: {
-                            primary: '#FFA500', // Warm Action (Orange)
-                            secondary: '#DC2626', // Warm Red Merah
-                        },
-                        status: {
-                            teal: '#4D9688',
-                            green: '#00C897', // Success
-                            yellow: '#FFC107',
-                            red: '#FF6B6B'
-                        }
-                    },
-                    boxShadow: {
-                        'glow-primary': '0 0 15px rgba(255, 165, 0, 0.4)',
-                        'glow-secondary': '0 0 15px rgba(220, 38, 38, 0.4)',
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Icons (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
     <style>
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        
-        @keyframes pop {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-            100% { transform: scale(1); }
+        /* =========================================
+           FOUNDATIONS (Design System Variables)
+           ========================================= */
+        :root {
+            /* Color Palette: Neutrals */
+            --base-pure-black: #000000;
+            --panel-dark-grey: #1A1A1A;
+            --panel-medium-grey: #262626;
+            --divider-light-grey: rgba(238, 238, 238, 0.15); 
+            
+            /* Color Palette: Text */
+            --text-primary: #FFFFFF;
+            --text-secondary: #D1D5DB;
+            --text-caption: #A0A0A0;
+            
+            /* Color Palette: Action */
+            --action-primary: #FFA500;
+            --action-secondary: #DC2626;
+            
+            /* Color Palette: Status */
+            --status-teal: #4D9688;
+            --status-green: #00C897;
+            --status-yellow: #FFC107;
+            --status-red: #FF6B6B;
+            
+            /* Typography Families */
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            
+            /* Shapes */
+            --radius-card: 12px;
+            --radius-pill: 9999px;
+            --radius-icon: 50%;
+            
+            /* Spacing */
+            --spacing-gap: 16px;
+            --spacing-padding: 16px;
+            --spacing-element: 12px;
         }
-        .animate-pop { animation: pop 0.3s ease-in-out; }
+
+        /* =========================================
+           GLOBAL STYLES & RESET
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--base-pure-black);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Typography */
+        .display-title {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--text-primary);
+        }
+
+        .section-header {
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-element);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .label-caption {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-caption);
+        }
+
+        /* Effects */
+        .glow-active {
+            box-shadow: 0 0 10px rgba(255, 165, 0, 0.3);
+            border-color: var(--action-primary);
+        }
+
+        /* =========================================
+           MOBILE LAYOUT CONTAINER
+           ========================================= */
+        .mobile-app {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--panel-dark-grey);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            height: 100vh;
+            height: 100dvh;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+        }
+
+        /* Header Utama */
+        .top-header {
+            background-color: var(--panel-dark-grey);
+            padding: var(--spacing-padding);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-logo {
+            font-family: var(--font-serif);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--action-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 24px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background-color: var(--status-red);
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            width: 16px;
+            height: 16px;
+            border-radius: var(--radius-icon);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Konten Utama */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 16px;
+        }
+
+        /* Search Bar */
+        .search-container {
+            padding: 0 var(--spacing-padding) var(--spacing-padding) var(--spacing-padding);
+        }
+
+        .search-box {
+            background-color: var(--base-pure-black);
+            border: 1px solid var(--divider-light-grey);
+            border-radius: var(--radius-pill);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            outline: none;
+            width: 100%;
+            font-family: var(--font-sans);
+            font-size: 14px;
+        }
+
+        /* Scrollable Categories / Pills */
+        .category-scroll {
+            display: flex;
+            gap: 10px;
+            padding: 0 var(--spacing-padding) var(--spacing-padding) var(--spacing-padding);
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        
+        .category-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-pill {
+            background-color: var(--panel-medium-grey);
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: var(--radius-pill);
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .category-pill.active {
+            background-color: rgba(255, 165, 0, 0.1);
+            color: var(--action-primary);
+            border-color: var(--action-primary);
+        }
+
+        /* Banner Slider */
+        .banner-slider-container {
+            margin: 0 var(--spacing-padding) var(--spacing-padding) var(--spacing-padding);
+            position: relative;
+        }
+
+        .banner-track {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            gap: 10px;
+            border-radius: var(--radius-card);
+        }
+
+        .banner-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .banner-slide {
+            min-width: 100%;
+            scroll-snap-align: center;
+            position: relative;
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            aspect-ratio: 21 / 9;
+            background-color: var(--panel-medium-grey);
+            border: 1px solid var(--divider-light-grey);
+        }
+
+        .banner-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+        }
+
+        .slide-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .promo-tag {
+            color: var(--action-primary);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .banner-dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--text-caption);
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            width: 16px;
+            border-radius: 4px;
+            background-color: var(--action-primary);
+        }
+
+        /* Product Grid (Compact 2 Columns) */
+        .product-section {
+            padding: 0 var(--spacing-padding);
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .product-card {
+            background-color: var(--panel-medium-grey);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--divider-light-grey);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .product-image {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background-color: var(--base-pure-black);
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            background-color: var(--status-teal);
+            color: white;
+            font-size: 9px;
+            padding: 3px 6px;
+            border-radius: var(--radius-pill);
+            font-weight: 600;
+        }
+
+        .product-info {
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-title {
+            font-weight: 600;
+            font-size: 12px;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .label-caption.compact {
+            font-size: 10px;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .product-price {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--action-primary);
+        }
+
+        .btn-add-cart-compact {
+            background-color: var(--panel-dark-grey);
+            color: var(--text-primary);
+            border: 1px solid var(--divider-light-grey);
+            border-radius: var(--radius-icon);
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-add-cart-compact i {
+            font-size: 14px;
+        }
+
+        .btn-add-cart-compact:active {
+            background-color: var(--action-primary);
+            color: white;
+            border-color: var(--action-primary);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: static;
+            width: 100%;
+            background-color: var(--base-pure-black);
+            border-top: 1px solid var(--divider-light-grey);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            margin-top: 10px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-caption);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .nav-item i {
+            font-size: 24px;
+        }
+
+        .nav-item.active {
+            color: var(--action-primary);
+        }
+
+        /* =========================================
+           PRODUCT DETAIL VIEW (OVERLAY)
+           ========================================= */
+        .detail-view {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--panel-dark-grey);
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(100%); /* Hidden by default */
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .detail-view.active {
+            transform: translateX(0);
+        }
+
+        /* Detail Header Transparent Overlay */
+        .detail-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: var(--spacing-padding);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 210;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 100%);
+        }
+
+        .circle-btn {
+            background-color: rgba(0,0,0,0.4);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .detail-scroll-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 90px; /* Space for bottom bar */
+        }
+
+        .detail-image-gallery {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background-color: var(--base-pure-black);
+            position: relative;
+        }
+
+        .detail-image-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Section Container */
+        .detail-panel {
+            background-color: var(--panel-medium-grey);
+            padding: var(--spacing-padding);
+            margin-bottom: 8px;
+            border-bottom: 1px solid var(--divider-light-grey);
+            border-top: 1px solid var(--divider-light-grey);
+        }
+
+        .detail-price-large {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--action-primary);
+            margin-bottom: 4px;
+        }
+
+        .detail-title-full {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .detail-stats {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--text-caption);
+        }
+
+        .stat-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--status-yellow);
+            font-weight: 600;
+        }
+
+        .stat-divider {
+            width: 1px;
+            height: 12px;
+            background-color: var(--divider-light-grey);
+        }
+
+        .panel-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .variant-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .variant-pill {
+            padding: 8px 16px;
+            border: 1px solid var(--divider-light-grey);
+            border-radius: var(--radius-pill);
+            background-color: var(--base-pure-black);
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .variant-pill.selected {
+            border-color: var(--action-primary);
+            color: var(--action-primary);
+            background-color: rgba(255, 165, 0, 0.1);
+        }
+
+        .detail-description {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .store-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .store-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--base-pure-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--action-primary);
+            font-size: 24px;
+        }
+
+        /* Detail Bottom Action Bar */
+        .detail-bottom-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--base-pure-black);
+            border-top: 1px solid var(--divider-light-grey);
+            padding: 12px var(--spacing-padding);
+            display: flex;
+            gap: 10px;
+            z-index: 210;
+        }
+
+        .btn-icon-large {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background-color: transparent;
+            border: 1px solid var(--divider-light-grey);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .btn-cart-outline {
+            flex: 1;
+            border-radius: 8px;
+            background-color: transparent;
+            border: 1px solid var(--action-primary);
+            color: var(--action-primary);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn-buy-solid {
+            flex: 1;
+            border-radius: 8px;
+            background-color: var(--action-primary);
+            border: 1px solid var(--action-primary);
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .loading-state,
+        .empty-state {
+            border: 1px dashed var(--divider-light-grey);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            color: var(--text-caption);
+            font-size: 13px;
+            grid-column: 1 / -1;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+
+        .checkout-modal {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 260;
+            display: none;
+            align-items: flex-end;
+        }
+
+        .checkout-modal.active {
+            display: flex;
+        }
+
+        .checkout-sheet {
+            width: 100%;
+            max-height: 86%;
+            background: var(--panel-dark-grey);
+            border-top-left-radius: 14px;
+            border-top-right-radius: 14px;
+            border-top: 1px solid var(--divider-light-grey);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .checkout-head {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--divider-light-grey);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .checkout-content {
+            overflow-y: auto;
+            padding: 16px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .checkout-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--divider-light-grey);
+            padding-bottom: 8px;
+        }
+
+        .checkout-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .checkout-item-main {
+            display: grid;
+            gap: 6px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .checkout-item-name {
+            color: var(--text-primary);
+            font-size: 13px;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .checkout-item-price {
+            font-size: 11px;
+            color: var(--text-caption);
+        }
+
+        .checkout-item-subtotal {
+            font-size: 13px;
+            color: var(--text-primary);
+            font-weight: 600;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .qty-controls {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--divider-light-grey);
+            border-radius: 999px;
+            overflow: hidden;
+            width: fit-content;
+            background: var(--base-pure-black);
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .qty-value {
+            min-width: 32px;
+            text-align: center;
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .checkout-total {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--action-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .qris-panel {
+            border: 1px solid var(--divider-light-grey);
+            border-radius: 10px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.25);
+            display: none;
+            gap: 10px;
+        }
+
+        .qris-panel.active {
+            display: grid;
+        }
+
+        .qris-image-wrap {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .qris-image {
+            width: min(230px, 100%);
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid var(--divider-light-grey);
+            padding: 8px;
+        }
+
+        .qris-meta {
+            text-align: center;
+            color: var(--text-caption);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .field {
+            display: grid;
+            gap: 6px;
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            border: 1px solid var(--divider-light-grey);
+            background: var(--base-pure-black);
+            color: var(--text-primary);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-family: var(--font-sans);
+            font-size: 13px;
+            resize: vertical;
+        }
+
+        .field textarea {
+            min-height: 80px;
+        }
+
+        .checkout-note {
+            color: var(--text-caption);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .checkout-result {
+            border: 1px solid rgba(0, 200, 151, 0.4);
+            border-radius: 8px;
+            background: rgba(0, 200, 151, 0.1);
+            color: #7df5d1;
+            padding: 10px;
+            font-size: 12px;
+            line-height: 1.6;
+            display: none;
+        }
+
+        .checkout-result.active {
+            display: block;
+        }
+
+        .btn-link {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            border-radius: 8px;
+            border: 1px solid var(--status-teal);
+            color: #7df5d1;
+            background: transparent;
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .ui-popup {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 400;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .ui-popup.active {
+            display: flex;
+        }
+
+        .ui-popup-card {
+            width: min(360px, 100%);
+            background: var(--panel-dark-grey);
+            border: 1px solid var(--divider-light-grey);
+            border-radius: 12px;
+            padding: 16px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .ui-popup-title {
+            color: var(--text-primary);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .ui-popup-message {
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.6;
+            word-break: break-word;
+        }
+
     </style>
 </head>
-<body class="bg-base-black text-text-primary font-sans antialiased pb-20 md:pb-0">
+<body>
 
-    <!-- HEADER (Dark Header Global Pattern) -->
-    <header class="fixed top-0 left-0 right-0 bg-panel-dark z-50 md:relative border-b border-panel-medium shadow-md">
-        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-            <!-- Logo -->
-            <div class="flex items-center gap-3">
-                <div class="bg-action-primary/10 p-2 rounded-full">
-                    <i class="ph-fill ph-storefront text-action-primary text-2xl"></i>
-                </div>
-                <h1 class="text-xl font-bold text-text-primary tracking-wide uppercase font-serif">Toko Ku</h1>
-            </div>
-
-            <!-- Search Bar -->
-            <div class="hidden md:flex flex-1 max-w-lg mx-8 relative">
-                <input id="search-input" type="text" placeholder="Search data & products..." class="w-full bg-panel-medium rounded-full py-2.5 pl-5 pr-12 focus:outline-none focus:ring-1 focus:ring-action-primary text-sm text-text-primary placeholder-text-caption transition-shadow focus:shadow-glow-primary border border-transparent">
-                <i class="ph ph-magnifying-glass absolute right-4 top-3 text-text-caption text-lg"></i>
-            </div>
-
-            <!-- Actions -->
-            <div class="flex items-center gap-5">
-                <button class="md:hidden text-text-secondary hover:text-action-primary transition-colors">
-                    <i class="ph ph-magnifying-glass text-2xl"></i>
-                </button>
-                <div class="relative cursor-pointer group" onclick="openCartModal()">
-                    <i class="ph ph-shopping-cart text-2xl text-text-secondary group-hover:text-action-primary transition-colors"></i>
-                    <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-action-secondary text-text-primary text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center hidden">0</span>
-                </div>
-                <div class="hidden md:block w-9 h-9 rounded-full bg-panel-medium border border-divider overflow-hidden cursor-pointer hover:border-action-primary transition-colors">
-                    <img src="https://placehold.co/100x100/262626/FFFFFF?text=U" alt="Profile" class="w-full h-full object-cover">
-                </div>
-            </div>
+<div class="mobile-app">
+    
+    <!-- Top Header -->
+    <header class="top-header">
+        <a href="#" class="header-logo">
+            <i class="ph ph-hexagon-fill"></i>
+            Tokoku
+        </a>
+        <div class="header-actions">
+            <button class="icon-btn">
+                <i class="ph ph-bell"></i>
+                <span class="badge">2</span>
+            </button>
         </div>
     </header>
 
-    <!-- MAIN CONTENT -->
-    <main class="mt-16 md:mt-0">
-        
-        <!-- Hero Banner (Alternating Depth) -->
-        <section class="bg-panel-dark py-10 px-4 md:px-8 mb-8 border-b border-divider">
-            <div class="max-w-7xl mx-auto relative overflow-hidden rounded-xl bg-panel-medium p-8 md:p-12 flex flex-col justify-center border border-divider">
-                <div class="relative z-10 max-w-xl">
-                    <span class="text-status-teal text-xs font-bold uppercase tracking-wider mb-2 block">Premium Catalog</span>
-                    <!-- Serif Display Headline -->
-                    <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4 text-text-primary leading-tight">Elevate Your Lifestyle</h2>
-                    <p class="text-text-secondary mb-8 font-medium">Explore the finest selection of curated products designed for modern professionals.</p>
-                    <!-- Pill Button Pattern -->
-                    <button class="bg-action-primary text-base-black text-sm font-semibold px-8 py-3 rounded-full hover:shadow-glow-primary transition-all uppercase tracking-wide">
-                        Explore Collection
-                    </button>
+    <main class="main-content">
+        <!-- Search -->
+        <div class="search-container">
+            <div class="search-box">
+                <i class="ph ph-magnifying-glass" style="color: var(--text-caption); font-size: 20px;"></i>
+                <input id="searchInput" type="text" placeholder="Cari produk impianmu...">
+                <i class="ph ph-sliders-horizontal" style="color: var(--text-secondary); font-size: 20px;"></i>
+            </div>
+        </div>
+
+        <!-- Banner Slider -->
+        <div class="banner-slider-container">
+            <div class="banner-track" id="bannerTrack">
+                <div class="banner-slide">
+                    <img src="https://baktify.my.id/storage/sliders/Vb1ROJOclf8w6jsRqinBOITC7DEMaCOXUkZelUyn.png" alt="Slider Banner 1">
                 </div>
-                <i class="ph-duotone ph-diamonds-four text-base-black text-[200px] absolute -right-10 -top-10 opacity-40"></i>
-            </div>
-        </section>
-
-        <!-- Kategori / Filter -->
-        <section class="max-w-7xl mx-auto px-4 mb-8">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="font-semibold text-2xl text-text-primary tracking-tight">Categories</h3>
-            </div>
-            <!-- Horizontal Scroll using Pill Buttons -->
-            <div class="flex overflow-x-auto no-scrollbar gap-4 pb-2" id="category-container">
-                <!-- Rendered by JS -->
-            </div>
-        </section>
-
-        <!-- Product Grid (E-Com Pattern) -->
-        <section class="max-w-7xl mx-auto px-4 mb-16">
-            <div class="flex items-center justify-between mb-6">
-                <h3 class="font-semibold text-2xl text-text-primary tracking-tight">Recommended</h3>
-                <div class="flex items-center gap-2 text-text-caption text-sm cursor-pointer hover:text-text-primary transition-colors">
-                    <i class="ph ph-faders"></i> Filter
+                <div class="banner-slide">
+                    <img src="https://baktify.my.id/storage/sliders/Vb1ROJOclf8w6jsRqinBOITC7DEMaCOXUkZelUyn.png" alt="Slider Banner 2">
+                </div>
+                <div class="banner-slide">
+                    <img src="https://baktify.my.id/storage/sliders/Vb1ROJOclf8w6jsRqinBOITC7DEMaCOXUkZelUyn.png" alt="Slider Banner 3">
                 </div>
             </div>
-            
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6" id="product-grid">
-                <!-- Rendered by JS -->
+            <div class="banner-dots" id="bannerDots">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="category-scroll" id="categoryContainer">
+            <div class="category-pill active" data-category-id="all">Memuat...</div>
+        </div>
+
+        <!-- Product Section -->
+        <section class="product-section">
+            <div class="section-header">
+                <span id="catalogTitle">Rekomendasi Spesial</span>
+                <a id="resetCatalog" href="#" style="color: var(--action-primary); font-size: 13px; text-decoration: none; font-weight: 600;">Lihat Semua</a>
+            </div>
+            <div class="grid-2col" id="productGrid">
+                <div class="loading-state">Memuat katalog...</div>
             </div>
         </section>
 
+        <br><br>
     </main>
 
-    <!-- BOTTOM NAVIGATION (Mobile) -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-panel-dark border-t border-divider px-6 py-3 flex justify-between items-center z-40 pb-safe">
-        <a href="#" class="flex flex-col items-center text-action-primary w-16">
-            <i class="ph-fill ph-house text-2xl mb-1"></i>
-            <span class="text-[10px] font-medium uppercase">Home</span>
+    <!-- Bottom Navigation Pattern -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <i class="ph ph-house-line"></i>
+            Beranda
         </a>
-        <a href="#" class="flex flex-col items-center text-text-caption hover:text-text-secondary w-16 transition-colors">
-            <i class="ph ph-squares-four text-2xl mb-1"></i>
-            <span class="text-[10px] font-medium uppercase">Catalog</span>
+        <a href="#" class="nav-item">
+            <i class="ph ph-squares-four"></i>
+            Katalog
         </a>
-        <a href="#" class="flex flex-col items-center text-text-caption hover:text-text-secondary w-16 transition-colors relative">
-            <i class="ph ph-heart text-2xl mb-1"></i>
-            <span class="text-[10px] font-medium uppercase">Saved</span>
+        <a href="#" class="nav-item" id="cartNavButton" style="position: relative;">
+            <i class="ph ph-shopping-cart"></i>
+            Keranjang
+            <span class="badge" id="cart-badge" style="display: none; top: -6px; right: 2px;">0</span>
         </a>
-        <a href="#" class="flex flex-col items-center text-text-caption hover:text-text-secondary w-16 transition-colors">
-            <i class="ph ph-user text-2xl mb-1"></i>
-            <span class="text-[10px] font-medium uppercase">Profile</span>
+        <a href="#" class="nav-item">
+            <i class="ph ph-user"></i>
+            Profil
         </a>
     </nav>
 
-    <!-- FOOTER -->
-    <footer class="hidden md:block bg-panel-dark border-t border-divider py-10 mt-12">
-        <div class="max-w-7xl mx-auto px-4 text-center text-text-caption text-sm">
-            &copy; 2026 Toko Ku Design System. Data-driven E-commerce.
-        </div>
-    </footer>
-
-    <!-- TOAST -->
-    <div id="toast" class="fixed top-24 right-4 bg-panel-medium border border-divider text-text-primary px-5 py-3 rounded-xl shadow-lg flex items-center gap-3 transform transition-all duration-300 translate-y-[-150%] opacity-0 z-[100] pointer-events-none">
-        <i class="ph-fill ph-check-circle text-status-green text-xl"></i>
-        <div class="flex flex-col">
-            <span class="text-sm font-semibold uppercase tracking-wide">Success</span>
-            <span id="toast-message" class="text-xs text-text-secondary">Item added to cart.</span>
-        </div>
-    </div>
-
-    <!-- OVERLAYS & MODALS -->
-    <div id="overlay" class="fixed inset-0 bg-base-black/80 z-[60] hidden opacity-0 transition-opacity backdrop-blur-sm" onclick="closeAllModals()"></div>
-
-    <!-- MODAL DETAIL PRODUK -->
-    <div id="product-modal" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4 pointer-events-none">
-        <div class="bg-panel-dark border border-divider rounded-[12px] shadow-2xl w-full max-w-md overflow-hidden transform scale-95 opacity-0 transition-all pointer-events-auto flex flex-col max-h-[90vh]">
-            <div class="relative bg-panel-medium">
-                <img id="detail-image" src="" alt="Product" class="w-full h-72 object-cover opacity-90 mix-blend-lighten">
-                <button onclick="closeModal('product-modal')" class="absolute top-4 right-4 bg-base-black/50 hover:bg-base-black text-text-primary p-2 rounded-full backdrop-blur-md transition-colors border border-divider">
-                    <i class="ph ph-x text-xl"></i>
+    <!-- ========================================= -->
+    <!-- PRODUCT DETAIL VIEW OVERLAY -->
+    <!-- ========================================= -->
+    <div id="detailView" class="detail-view">
+        <!-- Header (Back & Share) -->
+        <div class="detail-header">
+            <button class="circle-btn" onclick="closeDetail()">
+                <i class="ph ph-arrow-left"></i>
+            </button>
+            <div style="display: flex; gap: 10px;">
+                <button class="circle-btn" id="detailShareBtn">
+                    <i class="ph ph-share-network"></i>
+                </button>
+                <button class="circle-btn" id="detailQuickCartBtn">
+                    <i class="ph ph-shopping-cart"></i>
                 </button>
             </div>
-            <div class="p-6 overflow-y-auto flex-1 flex flex-col">
-                <div class="flex justify-between items-start mb-2">
-                    <h2 id="detail-name" class="text-xl font-bold text-text-primary leading-tight"></h2>
-                </div>
-                <p id="detail-price" class="text-2xl font-bold text-action-primary mb-4"></p>
-                
-                <div class="flex items-center gap-4 text-sm text-text-secondary mb-6 pb-6 border-b border-divider">
-                    <div class="flex items-center gap-1.5"><i class="ph-fill ph-check-circle text-status-green"></i> <span class="text-status-green font-medium">Verified</span></div>
-                    <div class="flex items-center gap-1.5"><i class="ph-fill ph-star text-status-yellow"></i> <span id="detail-rating" class="text-text-primary"></span></div>
-                    <div class="text-text-caption">Vol: <span id="detail-sold" class="text-text-primary"></span></div>
-                </div>
+        </div>
 
-                <div class="grid grid-cols-2 gap-3 mb-6 pb-6 border-b border-divider">
-                    <div class="bg-panel-medium border border-divider rounded-lg p-3">
-                        <div class="text-[10px] uppercase tracking-wider text-text-caption mb-1">Category</div>
-                        <div id="detail-category" class="text-xs text-text-primary font-semibold">-</div>
+        <!-- Scrollable Content -->
+        <div class="detail-scroll-content">
+            <!-- Product Image -->
+            <div class="detail-image-gallery">
+                <img id="detailImg" src="https://placehold.co/600x600/262626/FFFFFF" alt="Product Image">
+            </div>
+
+            <!-- Basic Info Panel -->
+            <div class="detail-panel">
+                <div class="detail-price-large" id="detailPrice">Rp 0</div>
+                <div class="detail-title-full" id="detailTitle">Nama Produk</div>
+                <div class="detail-stats">
+                    <div class="stat-rating">
+                        <i class="ph-fill ph-star"></i> <span id="detailRating">0.0</span>
                     </div>
-                    <div class="bg-panel-medium border border-divider rounded-lg p-3">
-                        <div class="text-[10px] uppercase tracking-wider text-text-caption mb-1">Product ID</div>
-                        <div id="detail-id" class="text-xs text-text-primary font-semibold">-</div>
-                    </div>
+                    <div class="stat-divider"></div>
+                    <div id="detailRatingCount">0 Penilaian</div>
+                    <div class="stat-divider"></div>
+                    <div id="detailSold">Terjual 0</div>
                 </div>
-                
-                <h3 class="font-semibold text-text-secondary mb-2 text-sm uppercase tracking-wider">Specifications</h3>
-                <p id="detail-desc" class="text-text-secondary text-sm leading-relaxed mb-8 flex-1"></p>
-                
-                <div class="flex items-center gap-4 mt-auto pt-4">
-                    <div class="flex items-center border border-divider bg-panel-medium rounded-full h-12 px-2">
-                        <button onclick="updateDetailQty(-1)" class="w-8 h-8 rounded-full flex items-center justify-center text-text-caption hover:text-text-primary hover:bg-panel-dark transition-colors"><i class="ph ph-minus"></i></button>
-                        <input type="number" id="detail-qty" value="1" min="1" class="w-12 text-center font-semibold text-text-primary bg-transparent focus:outline-none" readonly>
-                        <button onclick="updateDetailQty(1)" class="w-8 h-8 rounded-full flex items-center justify-center text-text-caption hover:text-text-primary hover:bg-panel-dark transition-colors"><i class="ph ph-plus"></i></button>
+            </div>
+
+            <!-- Product Meta -->
+            <div class="detail-panel">
+                <div class="panel-title">Kategori</div>
+                <div class="variant-grid" id="detailMeta">
+                    <div class="variant-pill selected">Umum</div>
+                </div>
+            </div>
+
+            <!-- Store Panel -->
+            <div class="detail-panel">
+                <div class="store-info">
+                    <div class="store-avatar">
+                        <i class="ph ph-storefront"></i>
                     </div>
-                    <!-- Pill Button Pattern -->
-                    <button id="btn-add-detail" class="flex-1 bg-action-primary text-base-black font-semibold py-3 rounded-full hover:shadow-glow-primary transition-all uppercase text-sm tracking-wide">
-                        Add Record
-                    </button>
+                    <div style="flex: 1;">
+                        <div id="detailMerchantName" style="font-weight: 600; font-size: 14px; color: var(--text-primary);">Tokoku Official</div>
+                        <div style="font-size: 12px; color: var(--text-caption); display: flex; align-items: center; gap: 4px;">
+                            <i class="ph-fill ph-check-circle" style="color: var(--status-teal);"></i> Terverifikasi - Online
+                        </div>
+                    </div>
+                    <button style="background: transparent; border: 1px solid var(--action-primary); color: var(--action-primary); padding: 6px 12px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 600;">Kunjungi</button>
+                </div>
+            </div>
+
+            <!-- Description Panel -->
+            <div class="detail-panel" style="border-bottom: none;">
+                <div class="panel-title">Deskripsi Produk</div>
+                <div id="detailDescription" class="detail-description">
+                    Memuat detail produk...
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- SLIDE OVER KERANJANG -->
-    <div id="cart-modal" class="fixed inset-y-0 right-0 w-full md:w-[420px] bg-panel-dark border-l border-divider shadow-2xl z-[70] transform translate-x-full transition-transform duration-300 flex flex-col">
-        <div class="px-6 py-5 border-b border-divider flex items-center justify-between bg-panel-dark">
-            <h2 class="text-lg font-bold text-text-primary flex items-center gap-3 uppercase tracking-wide">
-                <i class="ph ph-shopping-cart text-action-primary text-xl"></i> Active Cart
-            </h2>
-            <button onclick="closeModal('cart-modal')" class="p-2 text-text-caption hover:text-action-secondary bg-panel-medium rounded-full transition-colors">
-                <i class="ph ph-x text-lg"></i>
+        <!-- Sticky Bottom Bar -->
+        <div class="detail-bottom-bar">
+            <button class="btn-icon-large" id="detailContactBtn">
+                <i class="ph ph-chat-teardrop-dots"></i>
             </button>
-        </div>
-        
-        <!-- Cart Items (Record List Item Detailed Pattern) -->
-        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4 bg-base-black">
-            <!-- Rendered by JS -->
-        </div>
-
-        <div class="p-6 border-t border-divider bg-panel-dark">
-            <div class="flex justify-between items-center mb-6">
-                <span class="text-text-secondary font-medium uppercase text-sm tracking-wider">Total Est.</span>
-                <span id="cart-total" class="text-2xl font-bold text-action-primary">Rp 0</span>
-            </div>
-            <!-- Primary Action Pill -->
-            <button onclick="openCheckoutModal()" class="w-full bg-action-primary text-base-black font-semibold py-3.5 rounded-full hover:shadow-glow-primary transition-all flex justify-center items-center gap-2 uppercase tracking-wide text-sm">
-                Proceed to Checkout <i class="ph-bold ph-arrow-right"></i>
+            <button class="btn-cart-outline" id="detailAddToCartBtn">
+                + Keranjang
+            </button>
+            <button class="btn-buy-solid" id="detailBuyNowBtn">
+                Beli Langsung
             </button>
         </div>
     </div>
 
-    <!-- MODAL CHECKOUT -->
-    <div id="checkout-modal" class="fixed inset-0 z-[80] hidden flex items-center justify-center p-4 pointer-events-none">
-        <div class="bg-panel-dark border border-divider rounded-[12px] shadow-2xl w-full max-w-lg overflow-hidden transform scale-95 opacity-0 transition-all pointer-events-auto flex flex-col max-h-[90vh]">
-            <div class="px-6 py-5 border-b border-divider flex items-center justify-between bg-panel-dark">
-                <h2 class="text-lg font-bold text-text-primary uppercase tracking-wide">Checkout Protocol</h2>
-                <button onclick="closeModal('checkout-modal')" class="p-2 text-text-caption hover:text-action-secondary bg-panel-medium rounded-full transition-colors">
-                    <i class="ph ph-x text-lg"></i>
+    <div id="checkoutModal" class="checkout-modal">
+        <div class="checkout-sheet">
+            <div class="checkout-head">
+                <div style="font-weight: 600;">Checkout</div>
+                <button class="circle-btn" id="closeCheckoutBtn" style="width: 30px; height: 30px; font-size: 16px;">
+                    <i class="ph ph-x"></i>
                 </button>
             </div>
-            <div class="p-6 overflow-y-auto bg-base-black">
-                <form id="checkout-form" onsubmit="processCheckout(event)">
-                    
-                    <div class="bg-panel-dark border border-divider rounded-xl p-5 mb-6">
-                        <h3 class="font-semibold text-text-primary mb-4 flex items-center gap-2 text-sm uppercase tracking-wide"><i class="ph-fill ph-user text-action-primary"></i> Client Details</h3>
-                        <div class="space-y-4">
-                            <div>
-                                <label class="block text-[11px] font-medium uppercase tracking-wider text-text-caption mb-1.5">Full Name</label>
-                                <input type="text" id="cust-name" required class="w-full bg-panel-medium border border-divider rounded-lg px-4 py-2.5 text-sm text-text-primary focus:outline-none focus:border-action-primary focus:shadow-glow-primary transition-all">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-medium uppercase tracking-wider text-text-caption mb-1.5">Contact Number</label>
-                                <input type="tel" id="cust-hp" required placeholder="08..." class="w-full bg-panel-medium border border-divider rounded-lg px-4 py-2.5 text-sm text-text-primary focus:outline-none focus:border-action-primary focus:shadow-glow-primary transition-all">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-medium uppercase tracking-wider text-text-caption mb-1.5">Delivery Node</label>
-                                <textarea id="cust-address" required rows="2" class="w-full bg-panel-medium border border-divider rounded-lg px-4 py-2.5 text-sm text-text-primary focus:outline-none focus:border-action-primary focus:shadow-glow-primary transition-all"></textarea>
-                            </div>
-                        </div>
+            <div class="checkout-content">
+                <div id="checkoutItems"></div>
+                <div class="checkout-total">
+                    <span>Total</span>
+                    <span id="checkoutTotal">Rp 0</span>
+                </div>
+                <div id="qrisPanel" class="qris-panel">
+                    <div class="qris-image-wrap">
+                        <img id="qrisImage" class="qris-image" src="" alt="QRIS Static">
                     </div>
-
-                    <div id="qris-block" class="bg-panel-dark border border-divider rounded-xl p-5 mb-8 text-center relative overflow-hidden">
-                        <h3 class="font-semibold text-text-primary mb-4 flex justify-center items-center gap-2 text-sm uppercase tracking-wide"><i class="ph-fill ph-qr-code text-action-primary"></i> Payment Gateway (QRIS)</h3>
-                        <div class="bg-panel-medium p-4 rounded-lg inline-block border border-divider mb-3">
-                            <img id="qris-image" src="https://placehold.co/200x200/FFFFFF/000000?text=QRIS+CODE" alt="QRIS" class="w-32 h-32 mx-auto rounded">
-                        </div>
-                        <div id="qris-merchant" class="text-xs text-text-secondary uppercase tracking-wider mb-1">TOKOKU OFFICIAL</div>
-                        <div class="font-bold text-action-primary text-2xl tracking-tight" id="checkout-total-display">Rp 0</div>
-                        <div id="qris-note" class="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-status-yellow font-medium">
-                            <i class="ph-fill ph-warning"></i> Awaiting transaction verification
-                        </div>
-                    </div>
-
-                    <button type="submit" class="w-full bg-status-green text-base-black font-bold py-4 rounded-full hover:bg-[#00E5AD] transition-all shadow-[0_0_15px_rgba(0,200,151,0.3)] flex justify-center items-center gap-2 uppercase tracking-wide text-sm">
-                        <i class="ph-fill ph-whatsapp text-lg"></i> Dispatch Order via WA
-                    </button>
-                </form>
+                    <div id="qrisMeta" class="qris-meta"></div>
+                </div>
+                <div class="field">
+                    <label class="label-caption" for="customerName">Nama</label>
+                    <input id="customerName" type="text" placeholder="Nama penerima">
+                </div>
+                <div class="field">
+                    <label class="label-caption" for="customerPhone">No. WhatsApp</label>
+                    <input id="customerPhone" type="tel" placeholder="08xxxxxxxxxx">
+                </div>
+                <div class="field">
+                    <label class="label-caption" for="customerAddress">Alamat</label>
+                    <textarea id="customerAddress" placeholder="Alamat lengkap pengiriman"></textarea>
+                </div>
+                <div class="field">
+                    <label class="label-caption" for="orderNotes">Catatan (Opsional)</label>
+                    <textarea id="orderNotes" placeholder="Contoh: titip ke satpam, kirim sore"></textarea>
+                </div>
+                <div id="checkoutNote" class="checkout-note"></div>
+                <button id="submitOrderBtn" class="btn-buy-solid" style="min-height: 44px;">Buat Pesanan</button>
+                <a id="orderWaLinkBtn" class="btn-link" href="#" target="_blank" rel="noopener" style="display: none;">
+                    Buka WhatsApp Admin
+                </a>
+                <div id="checkoutResult" class="checkout-result"></div>
             </div>
         </div>
     </div>
 
-    <!-- JAVASCRIPT LOGIC -->
-    <script>
-        const WA_PHONE = "6281234567890"; 
+    <div id="uiPopup" class="ui-popup">
+        <div class="ui-popup-card">
+            <div id="uiPopupTitle" class="ui-popup-title">Informasi</div>
+            <div id="uiPopupMessage" class="ui-popup-message">Pesan</div>
+            <button id="uiPopupClose" class="btn-buy-solid" style="min-height: 42px;">OK</button>
+        </div>
+    </div>
 
-        // Data dummy 
-        const categories = [
-            { name: "All Records", icon: "ph-squares-four", active: true },
-            { name: "Apparel", icon: "ph-t-shirt" },
-            { name: "Footwear", icon: "ph-sneaker" },
-            { name: "Devices", icon: "ph-device-mobile" },
-            { name: "Accessories", icon: "ph-watch" },
-            { name: "Carriers", icon: "ph-backpack" }
-        ];
+</div>
 
-        // Image placeholder updated to dark theme aesthetics
-        const products = [
-            { id: 1, name: "Minimalist Core Sneakers", price: 299000, sold: "1.2k", rating: 4.8, image: "https://placehold.co/400/1A1A1A/FFFFFF?text=SNKR", description: "Minimalist core sneakers optimized for urban traversal. High-durability canvas with breathable micro-pores." },
-            { id: 2, name: "Tactical Flannel Over-shirt", price: 145000, sold: "800", rating: 4.5, image: "https://placehold.co/400/1A1A1A/FFFFFF?text=FLNL", description: "Heavyweight flannel fabric engineered for core warmth and high structural integrity." },
-            { id: 3, name: "Rugged Digital Timepiece", price: 350000, sold: "2.1k", rating: 4.9, image: "https://placehold.co/400/1A1A1A/FFFFFF?text=WTCH", description: "50-meter water resistant tactical timepiece featuring robust sensory inputs and alarms." },
-            { id: 4, name: "Commuter Tech Backpack", price: 185000, sold: "450", rating: 4.7, image: "https://placehold.co/400/1A1A1A/FFFFFF?text=PACK", description: "15-inch optimized compartment array with water-resistant shell casing." },
-            { id: 5, name: "Null-Logo Cap", price: 45000, sold: "3.5k", rating: 4.6, image: "https://placehold.co/400/1A1A1A/FFFFFF?text=CAP", description: "Unbranded headwear with adjustable structural strap. Perfect for low-profile operations." },
-            { id: 6, name: "UV400 Polarized Optics", price: 85000, sold: "950", rating: 4.4, image: "https://placehold.co/400/1A1A1A/FFFFFF?text=GLAS", description: "High-contrast polarized lenses filtering 100% of UV rays. Lightweight carbon-blend frame." },
-            { id: 7, name: "Fleece Insulation Hoodie", price: 120000, sold: "1.5k", rating: 4.7, image: "https://placehold.co/400/1A1A1A/FFFFFF?text=HOOD", description: "Heavy-gauge cotton fleece pullover for maximum thermal retention in diverse environments." },
-            { id: 8, name: "TWS Audio Node 5.0", price: 175000, sold: "2.8k", rating: 4.8, image: "https://placehold.co/400/1A1A1A/FFFFFF?text=AUDI", description: "True Wireless low-latency nodes. 20-hour power cycle. Superior acoustic tuning." }
-        ];
+<script>
+(() => {
+    const state = {
+        apiBase: window.location.href.split('#')[0].split('?')[0],
+        activeCategory: 'all',
+        search: '',
+        categories: [],
+        products: [],
+        settings: {},
+        cart: [],
+        detailProduct: null,
+        checkoutMode: 'cart',
+        checkoutItems: [],
+    };
 
-        const formatRupiah = (number) => {
-            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
-        };
+    const els = {
+        categoryContainer: document.getElementById('categoryContainer'),
+        productGrid: document.getElementById('productGrid'),
+        searchInput: document.getElementById('searchInput'),
+        resetCatalog: document.getElementById('resetCatalog'),
+        catalogTitle: document.getElementById('catalogTitle'),
+        cartBadge: document.getElementById('cart-badge'),
+        cartNavButton: document.getElementById('cartNavButton'),
+        detailView: document.getElementById('detailView'),
+        detailTitle: document.getElementById('detailTitle'),
+        detailPrice: document.getElementById('detailPrice'),
+        detailImg: document.getElementById('detailImg'),
+        detailRating: document.getElementById('detailRating'),
+        detailRatingCount: document.getElementById('detailRatingCount'),
+        detailSold: document.getElementById('detailSold'),
+        detailMeta: document.getElementById('detailMeta'),
+        detailMerchantName: document.getElementById('detailMerchantName'),
+        detailDescription: document.getElementById('detailDescription'),
+        detailAddToCartBtn: document.getElementById('detailAddToCartBtn'),
+        detailBuyNowBtn: document.getElementById('detailBuyNowBtn'),
+        detailQuickCartBtn: document.getElementById('detailQuickCartBtn'),
+        detailShareBtn: document.getElementById('detailShareBtn'),
+        detailContactBtn: document.getElementById('detailContactBtn'),
+        checkoutModal: document.getElementById('checkoutModal'),
+        closeCheckoutBtn: document.getElementById('closeCheckoutBtn'),
+        checkoutItems: document.getElementById('checkoutItems'),
+        checkoutTotal: document.getElementById('checkoutTotal'),
+        qrisPanel: document.getElementById('qrisPanel'),
+        qrisImage: document.getElementById('qrisImage'),
+        qrisMeta: document.getElementById('qrisMeta'),
+        customerName: document.getElementById('customerName'),
+        customerPhone: document.getElementById('customerPhone'),
+        customerAddress: document.getElementById('customerAddress'),
+        orderNotes: document.getElementById('orderNotes'),
+        checkoutNote: document.getElementById('checkoutNote'),
+        submitOrderBtn: document.getElementById('submitOrderBtn'),
+        orderWaLinkBtn: document.getElementById('orderWaLinkBtn'),
+        checkoutResult: document.getElementById('checkoutResult'),
+        uiPopup: document.getElementById('uiPopup'),
+        uiPopupTitle: document.getElementById('uiPopupTitle'),
+        uiPopupMessage: document.getElementById('uiPopupMessage'),
+        uiPopupClose: document.getElementById('uiPopupClose'),
+    };
 
-        let cart = []; 
+    let searchTimer = null;
 
-        function renderCategories() {
-            const container = document.getElementById('category-container');
-            let html = '';
-            categories.forEach(cat => {
-                const activeClass = cat.active ? 'bg-action-primary text-base-black font-semibold' : 'bg-panel-medium text-text-secondary hover:text-text-primary hover:bg-panel-dark border border-divider';
-                html += `
-                    <button class="flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-wide whitespace-nowrap transition-colors ${activeClass}">
-                        <i class="ph ${cat.icon} text-lg"></i>
-                        ${cat.name}
-                    </button>`;
-            });
-            container.innerHTML = html;
-        }
+    init();
 
-        function renderProducts() {
-            const container = document.getElementById('product-grid');
-            let html = '';
-            products.forEach(product => {
-                html += `
-                    <div class="bg-panel-medium rounded-[12px] border border-divider overflow-hidden flex flex-col group hover:shadow-glow-primary hover:border-action-primary/50 transition-all duration-300">
-                        <div class="relative aspect-square overflow-hidden bg-panel-dark cursor-pointer" onclick="openProductDetail(${product.id})">
-                            <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 mix-blend-lighten">
-                            <button onclick="event.stopPropagation(); showToast('Saved to databank')" class="absolute top-3 right-3 bg-base-black/60 p-2 rounded-full text-text-caption hover:text-action-secondary backdrop-blur transition-colors border border-transparent hover:border-action-secondary">
-                                <i class="ph-fill ph-heart text-lg"></i>
-                            </button>
-                            <!-- Flag Icon Placeholder -->
-                            <div class="absolute bottom-3 left-3 bg-base-black/80 backdrop-blur px-2 py-1 rounded border border-divider flex items-center gap-1">
-                                <i class="ph-fill ph-cube text-action-primary text-[10px]"></i>
-                            </div>
-                        </div>
-                        <div class="p-4 flex flex-col flex-1 items-center text-center">
-                            <!-- Centered Text Hierarchy Pattern -->
-                            <h4 class="text-sm font-semibold text-text-primary leading-snug mb-2 cursor-pointer hover:text-action-primary transition-colors flex-1" onclick="openProductDetail(${product.id})">${product.name}</h4>
-                            <div class="text-xs text-text-caption mb-2 flex justify-center items-center gap-2">
-                                <span class="flex items-center gap-1"><i class="ph-fill ph-star text-status-yellow"></i> ${product.rating}</span>
-                                <span class="w-1 h-1 bg-divider rounded-full"></span>
-                                <span>Vol: ${product.sold}</span>
-                            </div>
-                            <div class="font-bold text-lg text-action-primary mb-4">${formatRupiah(product.price)}</div>
-                            <button onclick="addToCart(${product.id}, 1)" class="w-full bg-panel-dark border border-action-primary text-action-primary hover:bg-action-primary hover:text-base-black font-semibold py-2 rounded-full text-xs tracking-wider uppercase transition-all flex justify-center items-center gap-1.5">
-                                <i class="ph-bold ph-plus"></i> Select
-                            </button>
-                        </div>
-                    </div>`;
-            });
-            container.innerHTML = html;
-        }
+    function init() {
+        setupBannerSync();
+        setupNavInteractions();
+        setupEvents();
+        updateCartBadge();
+        loadCatalog();
+    }
 
-        // --- MODAL MANAGEMENT ---
-        function showOverlay() {
-            const overlay = document.getElementById('overlay');
-            overlay.classList.remove('hidden');
-            setTimeout(() => overlay.classList.add('opacity-100'), 10);
-            document.body.style.overflow = 'hidden'; 
-        }
+    function setupEvents() {
+        els.searchInput.addEventListener('input', function () {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => {
+                state.search = String(els.searchInput.value || '').trim();
+                loadCatalog();
+            }, 280);
+        });
 
-        function hideOverlay() {
-            const overlay = document.getElementById('overlay');
-            overlay.classList.remove('opacity-100');
-            setTimeout(() => {
-                overlay.classList.add('hidden');
-                document.body.style.overflow = '';
-            }, 300);
-        }
+        els.resetCatalog.addEventListener('click', function (event) {
+            event.preventDefault();
+            state.activeCategory = 'all';
+            state.search = '';
+            els.searchInput.value = '';
+            loadCatalog();
+        });
 
-        function closeAllModals() {
-            closeModal('product-modal');
-            closeModal('cart-modal');
-            closeModal('checkout-modal');
-        }
+        els.categoryContainer.addEventListener('click', function (event) {
+            const pill = event.target.closest('.category-pill');
+            if (!pill) return;
+            const categoryId = String(pill.getAttribute('data-category-id') || 'all');
+            if (state.activeCategory === categoryId) return;
+            state.activeCategory = categoryId;
+            loadCatalog();
+        });
 
-        function closeModal(modalId) {
-            const modal = document.getElementById(modalId);
-            if(modalId === 'cart-modal') {
-                modal.classList.add('translate-x-full');
-            } else {
-                modal.classList.remove('opacity-100', 'scale-100');
-                modal.classList.add('opacity-0', 'scale-95');
-                setTimeout(() => modal.classList.add('hidden'), 300);
-            }
-            
-            setTimeout(() => {
-                const anyOpen = !document.getElementById('product-modal').classList.contains('hidden') || 
-                                !document.getElementById('checkout-modal').classList.contains('hidden') ||
-                                !document.getElementById('cart-modal').classList.contains('translate-x-full');
-                if(!anyOpen) hideOverlay();
-            }, 350);
-        }
-
-        function openModal(modalId) {
-            showOverlay();
-            const modal = document.getElementById(modalId);
-            if(modalId === 'cart-modal') {
-                modal.classList.remove('translate-x-full');
-            } else {
-                modal.classList.remove('hidden');
-                setTimeout(() => {
-                    modal.classList.remove('opacity-0', 'scale-95');
-                    modal.classList.add('opacity-100', 'scale-100');
-                }, 10);
-            }
-        }
-
-        // --- ACTIONS ---
-        function openProductDetail(id) {
-            const product = products.find(p => p.id === id);
-            if(!product) return;
-
-            document.getElementById('detail-image').src = product.image;
-            document.getElementById('detail-name').textContent = product.name;
-            document.getElementById('detail-price').textContent = formatRupiah(product.price);
-            document.getElementById('detail-rating').textContent = product.rating;
-            document.getElementById('detail-sold').textContent = product.sold;
-            document.getElementById('detail-desc').textContent = product.description;
-            document.getElementById('detail-qty').value = 1;
-
-            document.getElementById('btn-add-detail').onclick = () => {
-                const qty = parseInt(document.getElementById('detail-qty').value);
-                addToCart(id, qty);
-                closeModal('product-modal');
-            };
-
-            openModal('product-modal');
-        }
-
-        function updateDetailQty(delta) {
-            const input = document.getElementById('detail-qty');
-            let val = parseInt(input.value) + delta;
-            if(val < 1) val = 1;
-            input.value = val;
-        }
-
-        function addToCart(productId, qty = 1) {
-            const product = products.find(p => p.id === productId);
-            const existingItem = cart.find(item => item.product.id === productId);
-
-            if(existingItem) {
-                existingItem.qty += qty;
-            } else {
-                cart.push({ product, qty });
-            }
-
-            updateCartUI();
-            showToast(`Data appended to cart`);
-        }
-
-        function updateCartQty(productId, delta) {
-            const index = cart.findIndex(item => item.product.id === productId);
-            if(index > -1) {
-                cart[index].qty += delta;
-                if(cart[index].qty <= 0) {
-                    cart.splice(index, 1); 
-                }
-                updateCartUI();
-            }
-        }
-
-        function removeFromCart(productId) {
-            cart = cart.filter(item => item.product.id !== productId);
-            updateCartUI();
-        }
-
-        function updateCartUI() {
-            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-            const badge = document.getElementById('cart-badge');
-            
-            if (totalItems > 0) {
-                badge.classList.remove('hidden');
-                badge.textContent = totalItems > 99 ? '99+' : totalItems;
-                badge.classList.remove('animate-pop');
-                void badge.offsetWidth; 
-                badge.classList.add('animate-pop');
-            } else {
-                badge.classList.add('hidden');
-            }
-
-            const container = document.getElementById('cart-items');
-            let html = '';
-            let totalBiaya = 0;
-
-            if(cart.length === 0) {
-                html = `<div class="flex flex-col items-center justify-center text-center h-full text-text-caption pt-10">
-                            <i class="ph-duotone ph-hard-drives text-6xl mb-4 text-divider"></i>
-                            <p class="uppercase text-xs font-semibold tracking-wider">No active records found.</p>
-                        </div>`;
-            } else {
-                cart.forEach(item => {
-                    const subtotal = item.product.price * item.qty;
-                    totalBiaya += subtotal;
-                    html += `
-                        <div class="bg-panel-medium p-3 rounded-[12px] border border-divider flex gap-4 shadow-sm relative group hover:border-panel-dark transition-colors">
-                            <img src="${item.product.image}" class="w-20 h-20 object-cover rounded-lg bg-panel-dark opacity-90 mix-blend-lighten">
-                            <div class="flex-1 flex flex-col justify-center">
-                                <h4 class="text-sm font-semibold text-text-primary line-clamp-2 pr-6 mb-1">${item.product.name}</h4>
-                                <div class="font-bold text-text-secondary text-sm mb-3">${formatRupiah(item.product.price)}</div>
-                                <div class="flex items-center gap-3">
-                                    <div class="flex items-center border border-divider rounded-full bg-panel-dark h-7 px-1">
-                                        <button onclick="updateCartQty(${item.product.id}, -1)" class="w-6 h-6 flex justify-center items-center text-text-caption hover:text-text-primary rounded-full"><i class="ph ph-minus text-[10px]"></i></button>
-                                        <span class="w-6 text-center text-xs font-semibold text-text-primary">${item.qty}</span>
-                                        <button onclick="updateCartQty(${item.product.id}, 1)" class="w-6 h-6 flex justify-center items-center text-text-caption hover:text-text-primary rounded-full"><i class="ph ph-plus text-[10px]"></i></button>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Action Menu Icon (Far Right) pattern -->
-                            <button onclick="removeFromCart(${item.product.id})" class="absolute top-3 right-3 text-text-caption hover:text-action-secondary transition-colors"><i class="ph-fill ph-trash text-lg"></i></button>
-                        </div>
-                    `;
-                });
-            }
-
-            container.innerHTML = html;
-            document.getElementById('cart-total').textContent = formatRupiah(totalBiaya);
-            document.getElementById('checkout-total-display').textContent = formatRupiah(totalBiaya);
-        }
-
-        function openCartModal() {
-            updateCartUI();
-            openModal('cart-modal');
-        }
-
-        function openCheckoutModal() {
-            if(cart.length === 0) {
-                showToast("Databank is empty.");
+        els.productGrid.addEventListener('click', function (event) {
+            const addBtn = event.target.closest('[data-role="add-cart"]');
+            if (addBtn) {
+                event.stopPropagation();
+                const productId = String(addBtn.getAttribute('data-product-id') || '');
+                addProductToCart(productId, addBtn);
                 return;
             }
-            closeModal('cart-modal');
-            setTimeout(() => openModal('checkout-modal'), 350);
-        }
 
-        function processCheckout(e) {
-            e.preventDefault();
-            
-            const nama = document.getElementById('cust-name').value;
-            const hp = document.getElementById('cust-hp').value;
-            const alamat = document.getElementById('cust-address').value;
+            const card = event.target.closest('[data-role="product-card"]');
+            if (!card) return;
+            const productId = String(card.getAttribute('data-product-id') || '');
+            openDetail(productId);
+        });
 
-            let text = `[ORDER PROTOCOL - TOKOKU]\n\n*CLIENT NODE:*\n`;
-            text += `Name: ${nama}\nID/Contact: ${hp}\nLocation: ${alamat}\n\n`;
-            text += `*DATA RECORDS:*\n`;
-            
-            let total = 0;
-            cart.forEach((item, index) => {
-                const subtotal = item.product.price * item.qty;
-                total += subtotal;
-                text += `${index + 1}. ${item.product.name} (x${item.qty})\n   Est: ${formatRupiah(subtotal)}\n`;
+        els.cartNavButton.addEventListener('click', function (event) {
+            event.preventDefault();
+            openCheckout('cart');
+        });
+
+        els.detailAddToCartBtn.addEventListener('click', function () {
+            if (!state.detailProduct) return;
+            addProductToCart(state.detailProduct.id, els.detailAddToCartBtn);
+        });
+
+        els.detailBuyNowBtn.addEventListener('click', function () {
+            openCheckout('direct');
+        });
+
+        els.detailQuickCartBtn.addEventListener('click', function () {
+            openCheckout('cart');
+        });
+
+        els.detailShareBtn.addEventListener('click', shareCurrentProduct);
+        els.detailContactBtn.addEventListener('click', contactForCurrentProduct);
+
+        els.closeCheckoutBtn.addEventListener('click', closeCheckout);
+        els.checkoutModal.addEventListener('click', function (event) {
+            if (event.target === els.checkoutModal) closeCheckout();
+        });
+        els.checkoutItems.addEventListener('click', function (event) {
+            const qtyButton = event.target.closest('[data-role="qty-btn"]');
+            if (!qtyButton) return;
+            const productId = String(qtyButton.getAttribute('data-product-id') || '');
+            const type = String(qtyButton.getAttribute('data-qty-type') || '');
+            if (!productId || !type) return;
+            adjustCheckoutQty(productId, type === 'plus' ? 1 : -1);
+        });
+
+        els.submitOrderBtn.addEventListener('click', submitOrder);
+        els.uiPopupClose.addEventListener('click', hidePopup);
+        els.uiPopup.addEventListener('click', function (event) {
+            if (event.target === els.uiPopup) hidePopup();
+        });
+    }
+
+    function setupNavInteractions() {
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            item.addEventListener('click', function (e) {
+                e.preventDefault();
+                navItems.forEach(n => n.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+    }
+
+    function setupBannerSync() {
+        const bannerTrack = document.getElementById('bannerTrack');
+        const bannerDots = document.querySelectorAll('#bannerDots .dot');
+        if (!bannerTrack || !bannerDots.length) return;
+
+        bannerTrack.addEventListener('scroll', function () {
+            const index = Math.round(bannerTrack.scrollLeft / bannerTrack.offsetWidth);
+            bannerDots.forEach(d => d.classList.remove('active'));
+            if (bannerDots[index]) bannerDots[index].classList.add('active');
+        });
+    }
+
+    async function loadCatalog() {
+        els.productGrid.innerHTML = '<div class="loading-state">Memuat katalog...</div>';
+        try {
+            const data = await apiGet('getCatalog', {
+                categoryId: state.activeCategory,
+                search: state.search,
             });
 
-            text += `\n*TOTAL ALLOCATION: ${formatRupiah(total)}*\n`;
-            text += `(Auth: QRIS Static)\n\n`;
-            text += `Awaiting processing.`;
+            state.categories = Array.isArray(data.categories) ? data.categories : [];
+            state.products = Array.isArray(data.products) ? data.products : [];
+            state.settings = data.settings || {};
 
-            const encodedText = encodeURIComponent(text);
-            const waLink = `https://wa.me/${WA_PHONE}?text=${encodedText}`;
-            
-            window.open(waLink, '_blank');
-            
-            cart = [];
-            updateCartUI();
-            document.getElementById('checkout-form').reset();
-            closeModal('checkout-modal');
-            
-            setTimeout(() => {
-                showToast('Initiating WA transfer...');
-            }, 500);
-        }
-
-        let toastTimeout;
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            if(message) document.getElementById('toast-message').textContent = message;
-            
-            if (toastTimeout) clearTimeout(toastTimeout);
-            
-            toast.classList.remove('translate-y-[-150%]', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
-            
-            toastTimeout = setTimeout(() => {
-                toast.classList.add('translate-y-[-150%]', 'opacity-0');
-                toast.classList.remove('translate-y-0', 'opacity-100');
-            }, 2500);
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
             renderCategories();
             renderProducts();
-            updateCartUI();
+            updateCheckoutNote();
+
+            els.catalogTitle.textContent = state.search
+                ? 'Hasil pencarian'
+                : (state.activeCategory === 'all' ? 'Rekomendasi Spesial' : 'Produk Terfilter');
+        } catch (error) {
+            els.productGrid.innerHTML =
+                '<div class="empty-state">' + escapeHtml(error.message || 'Gagal memuat katalog.') + '</div>';
+        }
+    }
+
+    function renderCategories() {
+        if (!state.categories.length) {
+            els.categoryContainer.innerHTML = '<div class="category-pill active" data-category-id="all">Semua</div>';
+            return;
+        }
+
+        els.categoryContainer.innerHTML = state.categories.map((cat) => {
+            const isActive = String(cat.id) === String(state.activeCategory) ? ' active' : '';
+            return (
+                '<div class="category-pill' + isActive + '" data-category-id="' + escapeAttr(cat.id) + '">' +
+                escapeHtml(cat.name || 'Kategori') +
+                '</div>'
+            );
+        }).join('');
+    }
+
+    function renderProducts() {
+        if (!state.products.length) {
+            els.productGrid.innerHTML = '<div class="empty-state">Produk tidak ditemukan untuk filter ini.</div>';
+            return;
+        }
+
+        els.productGrid.innerHTML = state.products.map((product) => {
+            const soldCount = Number(product.soldCount || 0);
+            const soldText = escapeHtml(product.sold || compactNumber(soldCount));
+            const badge = soldCount >= 1000 ? '<span class="status-badge">Terlaris</span>' : '';
+            return (
+                '<div class="product-card" data-role="product-card" data-product-id="' + escapeAttr(product.id) + '">' +
+                '  <div class="product-image">' +
+                badge +
+                '    <img src="' + escapeAttr(product.image || 'https://placehold.co/600x400') + '" alt="' + escapeAttr(product.name || 'Produk') + '">' +
+                '  </div>' +
+                '  <div class="product-info">' +
+                '    <div class="product-title">' + escapeHtml(product.name || '-') + '</div>' +
+                '    <div class="label-caption compact">' + escapeHtml(product.categoryName || 'Tanpa kategori') + ' - Terjual ' + soldText + '</div>' +
+                '    <div class="price-row">' +
+                '      <div class="product-price">' + formatRupiah(product.price) + '</div>' +
+                '      <button class="btn-add-cart-compact" data-role="add-cart" data-product-id="' + escapeAttr(product.id) + '">' +
+                '        <i class="ph ph-plus"></i>' +
+                '      </button>' +
+                '    </div>' +
+                '  </div>' +
+                '</div>'
+            );
+        }).join('');
+    }
+
+    async function openDetail(productId) {
+        if (!productId) return;
+        try {
+            const data = await apiGet('getProductDetail', { productId: productId });
+            const product = data && data.product ? data.product : findProduct(productId);
+            if (!product) throw new Error('Produk tidak ditemukan.');
+
+            state.detailProduct = product;
+            renderDetail(product);
+            els.detailView.classList.add('active');
+        } catch (error) {
+            showPopup(error.message || 'Gagal membuka detail produk.', 'Detail Produk');
+        }
+    }
+
+    function renderDetail(product) {
+        els.detailTitle.textContent = product.name || '-';
+        els.detailPrice.textContent = formatRupiah(product.price);
+        els.detailImg.src = product.image || 'https://placehold.co/600x600/262626/FFFFFF';
+        els.detailRating.textContent = Number(product.rating || 0).toFixed(1);
+
+        const soldCount = Number(product.soldCount || 0);
+        const soldText = product.sold || compactNumber(soldCount);
+        els.detailRatingCount.textContent = soldText + ' Penilaian';
+        els.detailSold.textContent = 'Terjual ' + soldText;
+        els.detailDescription.textContent = product.description || 'Belum ada deskripsi untuk produk ini.';
+        els.detailMerchantName.textContent = state.settings.qrisMerchantName || 'Tokoku Official';
+
+        const categoryName = product.categoryName || 'Tanpa kategori';
+        els.detailMeta.innerHTML =
+            '<div class="variant-pill selected">' + escapeHtml(categoryName) + '</div>';
+    }
+
+    function addProductToCart(productId, triggerButton) {
+        const product = findProduct(productId);
+        if (!product) return;
+
+        const current = state.cart.find((item) => String(item.productId) === String(product.id));
+        if (current) {
+            current.qty += 1;
+        } else {
+            state.cart.push({
+                productId: product.id,
+                name: product.name,
+                price: Number(product.price || 0),
+                qty: 1,
+            });
+        }
+
+        updateCartBadge();
+        animateAddButton(triggerButton);
+    }
+
+    function animateAddButton(button) {
+        if (!button) return;
+        const originalHtml = button.innerHTML;
+        const originalBg = button.style.backgroundColor;
+        const originalColor = button.style.color;
+        const originalBorder = button.style.borderColor;
+
+        if (button.classList.contains('btn-cart-outline')) {
+            button.innerHTML = 'Dimasukkan <i class="ph ph-check"></i>';
+        } else {
+            button.innerHTML = '<i class="ph ph-check"></i>';
+        }
+
+        button.style.backgroundColor = 'var(--status-teal)';
+        button.style.color = 'white';
+        button.style.borderColor = 'var(--status-teal)';
+
+        setTimeout(() => {
+            button.innerHTML = originalHtml;
+            button.style.backgroundColor = originalBg;
+            button.style.color = originalColor;
+            button.style.borderColor = originalBorder;
+        }, 1100);
+    }
+
+    function updateCartBadge() {
+        const count = state.cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
+        if (count <= 0) {
+            els.cartBadge.style.display = 'none';
+            els.cartBadge.textContent = '0';
+            return;
+        }
+        els.cartBadge.style.display = 'flex';
+        els.cartBadge.textContent = String(count);
+    }
+
+    function openCheckout(mode) {
+        if (mode === 'direct' && !state.detailProduct) {
+            showPopup('Pilih produk dulu sebelum beli langsung.', 'Checkout');
+            return;
+        }
+
+        state.checkoutMode = mode || 'cart';
+        state.checkoutItems = buildCheckoutItemsFromState();
+        const items = getCheckoutItems();
+        if (!items.length) {
+            showPopup('Keranjang masih kosong.', 'Checkout');
+            return;
+        }
+
+        renderCheckoutItems(items);
+        els.checkoutResult.classList.remove('active');
+        els.checkoutResult.textContent = '';
+        els.orderWaLinkBtn.style.display = 'none';
+        els.checkoutModal.classList.add('active');
+    }
+
+    function closeCheckout() {
+        els.checkoutModal.classList.remove('active');
+    }
+
+    function buildCheckoutItemsFromState() {
+        if (state.checkoutMode === 'direct') {
+            if (!state.detailProduct) return [];
+            return [{
+                productId: state.detailProduct.id,
+                name: state.detailProduct.name,
+                price: Number(state.detailProduct.price || 0),
+                qty: 1,
+            }];
+        }
+        return state.cart.map((item) => ({
+            productId: item.productId,
+            name: item.name,
+            price: Number(item.price || 0),
+            qty: Number(item.qty || 0),
+        }));
+    }
+
+    function getCheckoutItems() {
+        return (state.checkoutItems || [])
+            .map((item) => ({
+                productId: item.productId,
+                name: item.name,
+                price: Number(item.price || 0),
+                qty: clampNumber(Number(item.qty || 1), 1, 999),
+            }))
+            .filter((item) => item.productId);
+    }
+
+    function adjustCheckoutQty(productId, delta) {
+        if (!productId || !delta) return;
+
+        if (state.checkoutMode === 'cart') {
+            const cartItem = state.cart.find((item) => String(item.productId) === String(productId));
+            if (!cartItem) return;
+            cartItem.qty = clampNumber(Number(cartItem.qty || 1) + Number(delta), 1, 999);
+            state.checkoutItems = buildCheckoutItemsFromState();
+            updateCartBadge();
+        } else {
+            const item = state.checkoutItems.find((entry) => String(entry.productId) === String(productId));
+            if (!item) return;
+            item.qty = clampNumber(Number(item.qty || 1) + Number(delta), 1, 999);
+        }
+
+        renderCheckoutItems(getCheckoutItems());
+    }
+
+    function renderCheckoutItems(items) {
+        if (!items.length) {
+            els.checkoutItems.innerHTML = '<div class="empty-state" style="grid-column:auto;">Belum ada item checkout.</div>';
+            els.checkoutTotal.textContent = formatRupiah(0);
+            return;
+        }
+
+        els.checkoutItems.innerHTML = items.map((item) => {
+            return (
+                '<div class="checkout-item">' +
+                '  <div class="checkout-item-main">' +
+                '    <div class="checkout-item-name">' + escapeHtml(item.name) + '</div>' +
+                '    <div class="checkout-item-price">' + formatRupiah(Number(item.price || 0)) + '</div>' +
+                '    <div class="qty-controls">' +
+                '      <button class="qty-btn" data-role="qty-btn" data-qty-type="minus" data-product-id="' + escapeAttr(item.productId) + '">-</button>' +
+                '      <span class="qty-value">' + escapeHtml(item.qty) + '</span>' +
+                '      <button class="qty-btn" data-role="qty-btn" data-qty-type="plus" data-product-id="' + escapeAttr(item.productId) + '">+</button>' +
+                '    </div>' +
+                '  </div>' +
+                '  <div class="checkout-item-subtotal">' + formatRupiah(Number(item.price || 0) * Number(item.qty || 0)) + '</div>' +
+                '</div>'
+            );
+        }).join('');
+        els.checkoutTotal.textContent = formatRupiah(sumItems(items));
+    }
+
+    async function submitOrder() {
+        const name = String(els.customerName.value || '').trim();
+        const phone = String(els.customerPhone.value || '').trim();
+        const address = String(els.customerAddress.value || '').trim();
+        const notes = String(els.orderNotes.value || '').trim();
+        const items = getCheckoutItems();
+
+        if (!items.length) {
+            showPopup('Tidak ada item untuk checkout.', 'Checkout');
+            return;
+        }
+        if (!name || !phone || !address) {
+            showPopup('Nama, nomor WhatsApp, dan alamat wajib diisi.', 'Checkout');
+            return;
+        }
+
+        setSubmitState(true);
+        try {
+            const result = await apiPost('createOrder', {
+                customer: {
+                    name: name,
+                    phone: phone,
+                    address: address,
+                },
+                items: items.map((item) => ({
+                    productId: item.productId,
+                    qty: item.qty,
+                })),
+                notes: notes,
+                paymentMethod: 'QRIS',
+            });
+
+            const order = result.order || {};
+            const orderNo = order.orderNo || '-';
+            const total = typeof order.total === 'number' ? formatRupiah(order.total) : els.checkoutTotal.textContent;
+
+            els.checkoutResult.innerHTML = 'Pesanan berhasil dibuat. No: <strong>' +
+                escapeHtml(orderNo) +
+                '</strong><br>Total: ' +
+                escapeHtml(total);
+            els.checkoutResult.classList.add('active');
+
+            if (order.waLink) {
+                els.orderWaLinkBtn.href = order.waLink;
+                els.orderWaLinkBtn.style.display = 'inline-flex';
+            }
+
+            if (state.checkoutMode === 'cart') {
+                state.cart = [];
+                state.checkoutItems = [];
+                updateCartBadge();
+                renderCheckoutItems([]);
+            }
+        } catch (error) {
+            showPopup(error.message || 'Checkout gagal.', 'Checkout');
+        } finally {
+            setSubmitState(false);
+        }
+    }
+
+    function setSubmitState(isLoading) {
+        els.submitOrderBtn.disabled = isLoading;
+        els.submitOrderBtn.textContent = isLoading ? 'Memproses...' : 'Buat Pesanan';
+    }
+
+    function updateCheckoutNote() {
+        const merchant = state.settings.qrisMerchantName || 'Tokoku Official';
+        const note = state.settings.qrisNote || 'Pastikan nominal sesuai total checkout.';
+        const qrisEnabled = state.settings.qrisEnabled !== false;
+        const qrisUrl = String(state.settings.qrisStaticUrl || '').trim();
+        els.checkoutNote.textContent = 'Pembayaran: ' + (qrisEnabled ? 'QRIS aktif' : 'Manual') +
+            ' - Merchant: ' + merchant + ' - ' + note;
+
+        if (qrisEnabled && qrisUrl) {
+            els.qrisImage.src = normalizeQrisImageUrl(qrisUrl);
+            els.qrisMeta.textContent = merchant + ' - Scan QRIS sesuai total checkout.';
+            els.qrisPanel.classList.add('active');
+        } else {
+            els.qrisImage.src = '';
+            els.qrisMeta.textContent = 'QRIS belum diaktifkan.';
+            els.qrisPanel.classList.remove('active');
+        }
+    }
+
+    function contactForCurrentProduct() {
+        if (!state.detailProduct) return;
+        const phone = normalizePhone(state.settings.waPhone || '');
+        if (!phone) {
+            showPopup('Nomor WhatsApp admin belum diset.', 'Kontak Admin');
+            return;
+        }
+        const text = 'Halo admin, saya ingin tanya produk: ' + state.detailProduct.name;
+        window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(text), '_blank');
+    }
+
+    async function shareCurrentProduct() {
+        if (!state.detailProduct) return;
+        const text = state.detailProduct.name + ' - ' + formatRupiah(state.detailProduct.price);
+        if (navigator.share) {
+            try {
+                await navigator.share({
+                    title: 'Tokoku',
+                    text: text,
+                    url: window.location.href,
+                });
+            } catch (_) {}
+            return;
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showPopup('Info produk disalin ke clipboard.', 'Bagikan Produk');
+                return;
+            } catch (_) {}
+        }
+        showPopup(text, 'Bagikan Produk');
+    }
+
+    async function apiGet(action, params) {
+        if (hasGoogleScriptRun()) {
+            return callAppsScript(action, params || {});
+        }
+
+        const url = new URL(state.apiBase, window.location.href);
+        url.searchParams.set('action', action);
+        const payload = params || {};
+        Object.keys(payload).forEach((key) => {
+            const value = payload[key];
+            if (value === undefined || value === null || value === '') return;
+            url.searchParams.set(key, value);
         });
-    </script>
+
+        const response = await fetch(url.toString(), {
+            method: 'GET',
+            credentials: 'same-origin',
+            headers: { 'Accept': 'application/json' },
+        });
+
+        const text = await response.text();
+        return parseApiResult(text, action);
+    }
+
+    async function apiPost(action, payload) {
+        if (hasGoogleScriptRun()) {
+            return callAppsScript(action, payload || {});
+        }
+
+        const response = await fetch(state.apiBase, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(Object.assign({ action: action }, payload || {})),
+        });
+        const text = await response.text();
+        return parseApiResult(text, action);
+    }
+
+    function hasGoogleScriptRun() {
+        return Boolean(window.google && google.script && google.script.run);
+    }
+
+    function callAppsScript(action, payload) {
+        return new Promise((resolve, reject) => {
+            try {
+                const runner = google.script.run
+                    .withSuccessHandler(function (result) {
+                        resolve(result);
+                    })
+                    .withFailureHandler(function (error) {
+                        const message = error && error.message ? error.message : String(error || 'Unknown error');
+                        reject(new Error(message));
+                    });
+
+                const fn = runner[action];
+                if (typeof fn !== 'function') {
+                    reject(new Error('Action tidak tersedia: ' + action));
+                    return;
+                }
+                fn(payload || {});
+            } catch (error) {
+                reject(error);
+            }
+        });
+    }
+
+    function parseApiResult(rawText, action) {
+        let json;
+        try {
+            json = JSON.parse(rawText);
+        } catch (error) {
+            throw new Error('Response action ' + action + ' bukan JSON valid.');
+        }
+
+        if (!json || json.ok !== true) {
+            throw new Error((json && json.error) ? json.error : ('Action gagal: ' + action));
+        }
+        return json.data;
+    }
+
+    function findProduct(productId) {
+        if (!productId) return null;
+        if (state.detailProduct && String(state.detailProduct.id) === String(productId)) return state.detailProduct;
+        for (let i = 0; i < state.products.length; i++) {
+            if (String(state.products[i].id) === String(productId)) return state.products[i];
+        }
+        return null;
+    }
+
+    function formatRupiah(value) {
+        const num = Number(value || 0);
+        return 'Rp ' + new Intl.NumberFormat('id-ID').format(Math.round(num));
+    }
+
+    function compactNumber(value) {
+        const n = Math.max(0, Number(value || 0));
+        if (n >= 1000000) return (Math.round((n / 1000000) * 10) / 10).toString().replace('.0', '') + 'm';
+        if (n >= 1000) return (Math.round((n / 1000) * 10) / 10).toString().replace('.0', '') + 'k';
+        return String(n);
+    }
+
+    function sumItems(items) {
+        return items.reduce((sum, item) => sum + (Number(item.price || 0) * Number(item.qty || 0)), 0);
+    }
+
+    function normalizePhone(input) {
+        const raw = String(input || '').replace(/[^\d]/g, '');
+        if (!raw) return '';
+        if (raw.indexOf('0') === 0) return '62' + raw.slice(1);
+        if (raw.indexOf('62') === 0) return raw;
+        return raw;
+    }
+
+    function escapeHtml(value) {
+        return String(value === undefined || value === null ? '' : value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(value) {
+        return escapeHtml(value).replace(/`/g, '&#96;');
+    }
+
+    function normalizeQrisImageUrl(url) {
+        const input = String(url || '').trim();
+        if (!input) return '';
+
+        try {
+            const parsed = new URL(input);
+            const host = String(parsed.hostname || '').toLowerCase();
+            const textParam = parsed.searchParams.get('text');
+
+            if (host.indexOf('placehold.co') !== -1 && textParam) {
+                const sizePath = parsed.pathname.replace(/^\/+/, '');
+                const sizeMatch = sizePath.match(/^(\d+)(x(\d+))?/i);
+                const width = sizeMatch ? Number(sizeMatch[1]) : 400;
+                const height = sizeMatch && sizeMatch[3] ? Number(sizeMatch[3]) : width;
+                const square = Math.max(120, Math.min(width || 400, height || 400));
+
+                return 'https://api.qrserver.com/v1/create-qr-code/?size=' +
+                    square + 'x' + square +
+                    '&data=' + encodeURIComponent(textParam);
+            }
+        } catch (_) {}
+
+        return input;
+    }
+
+    function clampNumber(value, min, max) {
+        let num = Number(value);
+        if (Number.isNaN(num)) num = min;
+        if (num < min) num = min;
+        if (num > max) num = max;
+        return num;
+    }
+
+    function showPopup(message, title) {
+        els.uiPopupTitle.textContent = title || 'Informasi';
+        els.uiPopupMessage.textContent = String(message || 'Terjadi kesalahan.');
+        els.uiPopup.classList.add('active');
+    }
+
+    function hidePopup() {
+        els.uiPopup.classList.remove('active');
+    }
+
+    function closeDetail() {
+        els.detailView.classList.remove('active');
+    }
+
+    window.closeDetail = closeDetail;
+})();
+</script>
+
 </body>
 </html>
