@@ -136,6 +136,8 @@ Contoh POST:
 Pull request dan issue sangat terbuka.
 Jika ingin kontribusi fitur, sertakan deskripsi perubahan dan langkah test singkat.
 
-## License
+## Komunitas
 
-Belum ditentukan. Tambahkan file `LICENSE` sesuai lisensi open source yang kamu pilih.
+Mau belajar Google Apps Script bareng-bareng? Yuk gabung grup WhatsApp:
+
+https://chat.whatsapp.com/HhXHuhvQtQYAnRtR8uCil5?mode=gi_t
